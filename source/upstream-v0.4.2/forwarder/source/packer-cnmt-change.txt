@@ -1,0 +1,4 @@
+Only cnmt.c changes from the pinned packer checkout.
+CNMT title_version: 196608
+original_sha256: db33faccf923d1443ef88fde75a0a6fe9ac7608d4d2b29927720b5484a05d11f
+updated_sha256: 964504720fc5747faf87eeb51b33c6a2a56775c4028e3989c996e3efb18adb0d

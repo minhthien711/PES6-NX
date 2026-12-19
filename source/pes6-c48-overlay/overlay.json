@@ -1,0 +1,45 @@
+{
+  "kind": "pes6-fex-source-overlay",
+  "upstream": "FEXTendo v0.4.2",
+  "built": false,
+  "nro_target": "/switch/pes6-switch/pes6-switch.nro",
+  "guest_target": "C:\\PES6\\pes6.exe",
+  "renderer_control": "Wine D3D8",
+  "runtime_catalog_id": "3f140b2337ef60575e8847963d57577a8b333274886f58b991a5a366c4549cc9",
+  "upstream_sha256": {
+    "native-source/wine-nx-probe/source/runtime.c": "07848db4d09e531454d32274f45f66cb3ca2677bdd9e1b54710d292efb8e874d",
+    "native-source/wine-nx-probe/CMakeLists.txt": "a757f850b3b8f81eb553e31eaa8d23d95f20566172cbbb00572b95419e334dd5",
+    "native-source/dlls/ntdll/unix/horizon.c": "626e076c12950cf0c22e0fcc5fe04a4a23482a408111df96dd78fb0dcfbe40e8",
+    "feature/src/runtime/fextendo_install_check.h": "0d66bd13a80188adcbfff8d98702f85da2bce46892355e7fae7b68bee421e76c",
+    "feature/src/runtime/fextendo_runtime_fixer.h": "7d916d4300ec3f95d0c53f3e09ffec0e9108e0dc0d3b2cce19682ada2fa81fa5",
+    "feature/src/runtime/fextendo_runtime_module.c": "3ee15d9b9f43d250e76c8cb2e44a5ee7bc9bc0ff2cb9b2bee280bbdc03652ea5",
+    "feature/src/runtime/fextendo_startup_cache.h": "eb89acb6f4949cc5e1bb44d4c77794e3497ba9651ef079fdda817e6224062d1d",
+    "feature/src/runtime/fextendo_startup_check.h": "d3b50cc4b37f75af0d1dff804d7cf91aa3302ce3411276ec1060fa15377fa78a",
+    "feature/src/runtime/fextendo_startup_switch.h": "11451b96c50be32d14fd8b2a8165b021de94db81ab962e44ca710808e358f072",
+    "feature/src/runtime/fextendo_settings.h": "9ad841753baea98dcb3cf209605c39b61eba8e849d0456b9e7f78a38b0129213"
+  },
+  "support_sha256": {
+    "fex_short_trace.h": "6663390e0de7364c2d02b3f343d745b495b9222e00d63668682a11bb3e37b389",
+    "fex_yield_runtime.h": "cd8cf0de2c8dfa48e648b58b49d71db322a00385ca08f9c1b47438ffb9e21a06",
+    "fex_jit_log_queue.h": "6e65beec47c52d4fef683678127893697656b0a6212d14b41feb3f7ea9ce6cb6",
+    "pes13_config.h": "0b2400f1f4877cd8e9f33e090f14db768710f19d5436493dfd4eab76a3544396"
+  },
+  "overlay_sha256": {
+    "native-source/wine-nx-probe/source/runtime.c": "7dc43fb39232bd0ddc81b8abe5b4e85a4b7db6c22c1b6f96c04cf513e71d4638",
+    "native-source/wine-nx-probe/CMakeLists.txt": "b0e6b19e721a859fd266d9be38ebd932afe2ba98bac09322932cb859121c414e",
+    "native-source/dlls/ntdll/unix/horizon.c": "17ea049b50780eb619378406b63f8baf7a357aeda89e6b4953b234026a7756d0",
+    "feature/src/runtime/fextendo_install_check.h": "356ece648d8ed4f885445f06306433db62919a5c776e7f6617cd121bb8e27c79",
+    "feature/src/runtime/fextendo_runtime_fixer.h": "fc3af0c6dac4d956141b85a76e4cac05061b1fddc3776adcca28193f461f8390",
+    "feature/src/runtime/fextendo_runtime_module.c": "d1c62e69e40dd2de89575810804d659512a19441201be983deaa05a657424636",
+    "feature/src/runtime/fextendo_startup_cache.h": "02917a7f5642aa793ab99a5f5e3db87a266090580f97faefb1c566398f6bd982",
+    "feature/src/runtime/fextendo_startup_check.h": "2f5f414d7c836c53b210bd5e0c87597d0438e1e153073f687e9ad2fa817149da",
+    "feature/src/runtime/fextendo_startup_switch.h": "b8a53419167c5be1847dc12b261ce63b1b4d113160d2c325f08ba3e5e0b00352",
+    "feature/src/runtime/fextendo_settings.h": "ae61596655476c55b78e3519326f03c9a00325ebd97e9502769e926120e5ed3d",
+    "feature/src/runtime/fex_short_trace.h": "6663390e0de7364c2d02b3f343d745b495b9222e00d63668682a11bb3e37b389",
+    "feature/src/runtime/fex_yield_runtime.h": "cd8cf0de2c8dfa48e648b58b49d71db322a00385ca08f9c1b47438ffb9e21a06",
+    "feature/src/runtime/fex_jit_log_queue.h": "6e65beec47c52d4fef683678127893697656b0a6212d14b41feb3f7ea9ce6cb6",
+    "feature/src/runtime/pes13_config.h": "0b2400f1f4877cd8e9f33e090f14db768710f19d5436493dfd4eab76a3544396",
+    "feature/src/runtime/fextendo_runtime_catalog.h": "0b008bda666da10bb2dbdfbb5a69ccba1704fc806dffa8ccbba56ff4409e1a1a",
+    "native-source/dlls/ntdll/unix/pes13_registry.h": "bcfa629cc4117e460e0842ed30f13a62488ec7baefae960ea1a2e91df899b456"
+  }
+}

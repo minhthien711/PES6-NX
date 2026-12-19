@@ -1,0 +1,87 @@
+"""Build C48 native NRO (500/128 only, default 128) + SD ZIP with tuned dxvk.conf."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile, ZIP_DEFLATED
+
+RELEASE = Path(__file__).resolve().parent
+ROOT = RELEASE.parent.parent
+CACHE = Path('/root/pes-build')
+SDK = Path('/opt/devkitpro')
+VERSION = '0.1.0-C48-JIT'
+SHELL_SHA = 'e5cfb72e388dac69b965a3aed9c415e4e5919830271256596f4a189b60474e98'
+CATALOG = '3f140b2337ef60575e8847963d57577a8b333274886f58b991a5a366c4549cc9'
+MARKERS = (
+    b'[PES6-JIT-C48]', b'FEX JIT block size', b'128 (Default)', b'500 (Legacy)',
+    b'[PES6-WARMUP-C44]', b'Pes 6 PC Port Nintedo', b'by Minh Thien',
+    b'C39 ML shell32 compatibility build', CATALOG.encode(), SHELL_SHA.encode(),
+)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    shell = ROOT / 'dist/PES6-Switch-v0.1.0-C39-ML/shell32.dll'
+    if sha(shell) != SHELL_SHA:
+        raise ValueError('C39 shell32 SHA mismatch')
+    work = Path(tempfile.mkdtemp(prefix='pes6-c48-jit128-', dir=CACHE)) / 'native'
+    jobs = min(os.cpu_count() or 4, 8)
+    env = dict(os.environ, DEVKITPRO=str(SDK), DEVKITA64=str(SDK / 'devkitA64'))
+    env['PATH'] = os.pathsep.join((str(SDK / 'devkitA64/bin'), str(SDK / 'tools/bin'), env['PATH']))
+    command = [
+        sys.executable, '-B', str(ROOT / 'tools/build_pes6_nro.py'),
+        '--upstream', str(ROOT / 'toolchain/fextendo-v0.4.2-control/source/production-v0.4.2'),
+        '--prepared', str(CACHE / 'prepared-v042'), '--cache', str(CACHE), '--sdk', str(SDK),
+        '--work', str(work), '--jobs', str(jobs), '--shell32', str(shell),
+        '--fps-menu', '--warmup', '--branding', '--stability', '--jit128-default',
+    ]
+    print('C48 build:', work, flush=True)
+    subprocess.run(command, env=env, check=True)
+    nro = work / 'pes6-switch.nro'
+    receipt = json.loads((work / 'build.json').read_bytes())
+    data = nro.read_bytes()
+    if receipt.get('version') != VERSION or receipt.get('sha256') != hashlib.sha256(data).hexdigest():
+        raise ValueError('C48 receipt/version mismatch')
+    if receipt.get('runtime_catalog_id') != CATALOG or receipt.get('shell32_sha256') != SHELL_SHA:
+        raise ValueError('C48 catalog/shell32 mismatch')
+    for m in MARKERS:
+        if m not in data:
+            raise ValueError(f'Missing marker {m!r}')
+    if b'96 (Trial)' in data or b'64 (Trial)' in data:
+        raise ValueError('Unexpected 96/64 trial marker in C48 NRO')
+
+    shutil.copy2(nro, RELEASE / 'pes6-switch.nro')
+    shutil.copy2(shell, RELEASE / 'shell32.dll')
+    (RELEASE / 'build.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    if (work / 'build.log').is_file():
+        shutil.copy2(work / 'build.log', RELEASE / 'nro-build.log')
+
+    dxvk_conf = RELEASE / 'dxvk.conf'
+    c46_dir = ROOT / 'dist/PES6-Switch-v0.1.0-C46-Stability'
+    assets = json.loads((c46_dir / 'background-assets.json').read_bytes())['assets']
+    files = [
+        (nro, 'switch/pes6-switch/pes6-switch.nro'),
+        (shell, 'switch/pes6-switch/drive_c/windows/syswow64/shell32.dll'),
+        (dxvk_conf, 'switch/pes6-switch/drive_c/PES6/dxvk.conf'),
+    ]
+    for member in assets:
+        files.append((c46_dir / 'Background-SD' / member, member))
+
+    package = RELEASE / 'PES6-Switch-v0.1.0-C48-JIT128-SD.zip'
+    with ZipFile(package, 'w', ZIP_DEFLATED) as z:
+        for path, member in files:
+            z.write(path, member)
+    print('C48 NRO SHA256:', sha(RELEASE / 'pes6-switch.nro'), flush=True)
+    print('C48 ZIP SHA256:', sha(package), 'bytes:', package.stat().st_size, flush=True)
+    print('C48_BUILD_OK', flush=True)
+
+
+if __name__ == '__main__':
+    main()
