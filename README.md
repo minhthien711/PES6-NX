@@ -170,7 +170,6 @@ architecture notes, and hardware test logs.
 - **LinkedIn:** [https://www.linkedin.com/in/minhthien0711](https://www.linkedin.com/in/minhthien0711)
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) and `licenses/` for component origins,
-source revisions, and licenses. Custom launcher artwork (`background.png`,
-`PES6.jpg`, and embedded NRO artwork) is © **Minh Thien** (All Rights Reserved).
+source revisions, and licenses. 
 Unofficial open-source compatibility project; not affiliated with KONAMI or
 Nintendo.
