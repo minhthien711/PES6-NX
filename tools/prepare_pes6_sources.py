@@ -345,7 +345,9 @@ def patch_offline_checker(text):
     return text[:text.index('static int fxr_stage(')].replace('fxr_parents(p,0)', 'fxr_parents(p)') + '#endif\n'
 
 
-def stage(base, output, shell32=None, fps_menu=False, warmup=False, branding=False, stability=False, jit_ladder=False, jit128_default=False):
+def stage(base, output, shell32=None, fps_menu=False, warmup=False, branding=False, stability=False, jit_ladder=False, jit128_default=False, embed_art=None):
+    if embed_art is not None and not jit128_default:
+        raise ValueError("C49 --embed-art requires --jit128-default")
     if jit_ladder and jit128_default:
         raise ValueError("Cannot combine --jit-ladder and --jit128-default")
     if (jit_ladder or jit128_default) and not stability:
@@ -530,6 +532,17 @@ def stage(base, output, shell32=None, fps_menu=False, warmup=False, branding=Fal
         else:
             from pes6_jit128_default import patch_jit128_default
         inputs[RUNTIME], inputs[menu_name] = patch_jit128_default(inputs[RUNTIME], inputs[menu_name])
+    if embed_art is not None:
+        if __package__:
+            from .pes6_embed_art import patch_embed_art
+        else:
+            from pes6_embed_art import patch_embed_art
+        inputs[RUNTIME] = patch_embed_art(
+            inputs[RUNTIME],
+            embed_art['background.rgba'],
+            embed_art['blur.rgba'],
+            embed_art['icon.rgba'],
+        )
     inputs[FEATURE + 'fextendo_runtime_catalog.h'] = render_catalog(files)
     name = FEATURE + 'fextendo_runtime_fixer.h'
     inputs[name] = patch_offline_checker(inputs[name])

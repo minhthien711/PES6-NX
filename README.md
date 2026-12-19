@@ -24,7 +24,7 @@ and D3D8/D3D9-to-Vulkan translation uses **[Ph42oN DXVK-GPLAsync](https://gitlab
 
 - **Port & Packaging:** Minh Thien ([Facebook](https://www.facebook.com/minhthien0711/) · [LinkedIn](https://www.linkedin.com/in/minhthien0711))
 - **Base Game Source / Edition:** **PES 6 “Đồng Như Kiều”** (Pro Evolution Soccer 6 PC)
-- **Current Build:** `v0.1.0-C48-JIT` (`JIT 128` default, 720p High ~59–60 FPS after warmup, full DirectSound8/DirectMusic audio, Option File & Master League save/load working)
+- **Current Build:** `v0.1.0-C49-ART` (`JIT 128` default + embedded locked launcher background & icon inside `pes6-switch.nro`, 720p High ~59–60 FPS after warmup, full DirectSound8/DirectMusic audio, Option File & Master League save/load working)
 - **Fully isolated from `pes13-fex`:** uses its own SD root (`switch/pes6-switch/`), executable (`pes6-switch.nro`), and forwarder Title ID (`05b17eb05abfe000`).
 
 ---
@@ -121,7 +121,10 @@ Requirements: **WSL2 Ubuntu 24.04**, **devkitPro / devkitA64**, pinned
 # Run host unit tests
 python -B -m unittest discover -s tests -p "test_pes6_*.py" -v
 
-# Build pes6-switch.nro (C48 - JIT 128 default) via WSL
+# Build pes6-switch.nro (C49 - JIT 128 default + embedded locked artwork) via WSL
+wsl -d pes6-ubuntu2404 -u root -- bash -lc "python3 -B '/mnt/d/Port Pes6 Switch/release/C49-LockedArt/build_c49.py'"
+
+# Build pes6-switch.nro (C48 - JIT 128 default, external SD artwork) via WSL
 wsl -d pes6-ubuntu2404 -u root -- bash -lc "python3 -B '/mnt/d/Port Pes6 Switch/release/C48-JIT128/build_c48.py'"
 
 # Build PES6-Switch.nsp forwarder
@@ -167,5 +170,7 @@ architecture notes, and hardware test logs.
 - **LinkedIn:** [https://www.linkedin.com/in/minhthien0711](https://www.linkedin.com/in/minhthien0711)
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) and `licenses/` for component origins,
-source revisions, and licenses. Unofficial open-source compatibility project;
-not affiliated with KONAMI or Nintendo.
+source revisions, and licenses. Custom launcher artwork (`background.png`,
+`PES6.jpg`, and embedded NRO artwork) is © **Minh Thien** (All Rights Reserved).
+Unofficial open-source compatibility project; not affiliated with KONAMI or
+Nintendo.

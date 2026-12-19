@@ -367,7 +367,9 @@ def relocate_native_runtime_roots(work, profiler_source=None):
     return changes
 
 
-def build(prepared, cache, sdk, upstream, work, jobs, shell32=None, fps_menu=False, warmup=False, branding=False, stability=False, jit_ladder=False, jit128_default=False):
+def build(prepared, cache, sdk, upstream, work, jobs, shell32=None, fps_menu=False, warmup=False, branding=False, stability=False, jit_ladder=False, jit128_default=False, embed_art_dir=None):
+    if embed_art_dir is not None and not jit128_default:
+        raise ValueError("C49 --embed-art requires --jit128-default")
     if jit_ladder and jit128_default:
         raise ValueError("Cannot combine --jit-ladder and --jit128-default")
     if (jit_ladder or jit128_default) and not stability:
@@ -391,8 +393,17 @@ def build(prepared, cache, sdk, upstream, work, jobs, shell32=None, fps_menu=Fal
         version = '0.1.0-C47-JIT'
     if jit128_default:
         version = '0.1.0-C48-JIT'
+    if embed_art_dir is not None:
+        version = '0.1.0-C49-ART'
     work.mkdir(parents=True)
-    stage(upstream, work / 'pes6-overlay', shell32=shell32, fps_menu=fps_menu, warmup=warmup, branding=branding, stability=stability, jit_ladder=jit_ladder, jit128_default=jit128_default)
+    embed_art = None
+    if embed_art_dir is not None:
+        if __package__:
+            from .pes6_embed_art import prepare_compressed_art
+        else:
+            from pes6_embed_art import prepare_compressed_art
+        embed_art = prepare_compressed_art(embed_art_dir, work / 'embedded-art')
+    stage(upstream, work / 'pes6-overlay', shell32=shell32, fps_menu=fps_menu, warmup=warmup, branding=branding, stability=stability, jit_ladder=jit_ladder, jit128_default=jit128_default, embed_art=embed_art)
     for directory in ('native-source', 'feature'):
         shutil.copytree(prepared / directory, work / directory, symlinks=True)
     overlay = work / 'pes6-overlay'
@@ -458,6 +469,7 @@ def main():
     parser.add_argument('--stability', action='store_true', help='C46 FEX JIT menu and opt-in detailed reporting; requires --branding')
     parser.add_argument('--jit-ladder', action='store_true', help='C47 opt-in JIT 64/96/128/500 ladder; requires --stability')
     parser.add_argument('--jit128-default', action='store_true', help='C48 128/500-only JIT menu with 128 as default; requires --stability')
+    parser.add_argument('--embed-art', type=Path, help='C49 directory with background.rgba, blur.rgba, and icon.rgba to embed into NRO .rodata; requires --jit128-default')
     args = parser.parse_args()
     prepared, cache, sdk = (path.resolve() for path in (args.prepared, args.cache, args.sdk))
     if args.fps_menu and args.shell32 is None:
@@ -466,6 +478,8 @@ def main():
         parser.error('--warmup requires --fps-menu')
     if args.branding and not args.warmup:
         parser.error('--branding requires --warmup')
+    if args.embed_art is not None and not args.jit128_default:
+        parser.error('--embed-art requires --jit128-default')
     if (args.jit_ladder or args.jit128_default) and not args.stability:
         parser.error("--jit-ladder/--jit128-default requires --stability")
     if args.stability and not args.branding:
@@ -483,7 +497,7 @@ def main():
     if work.is_relative_to(prepared) or work.is_relative_to(args.upstream.resolve()):
         parser.error('--work must be outside the upstream source and build trees')
     try:
-        build(prepared, cache, sdk, args.upstream.resolve(), work, args.jobs, shell32=args.shell32, fps_menu=args.fps_menu, warmup=args.warmup, branding=args.branding, stability=args.stability, jit_ladder=args.jit_ladder, jit128_default=args.jit128_default)
+        build(prepared, cache, sdk, args.upstream.resolve(), work, args.jobs, shell32=args.shell32, fps_menu=args.fps_menu, warmup=args.warmup, branding=args.branding, stability=args.stability, jit_ladder=args.jit_ladder, jit128_default=args.jit128_default, embed_art_dir=args.embed_art.resolve() if args.embed_art else None)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f'PES6 build failed: {error}\nBuild log, when compilation starts: {work / "build.log"}', file=sys.stderr)
         return 1
