@@ -22,7 +22,7 @@ and **[Ibnuard/fextendo-core](https://github.com/Ibnuard/fextendo-core)** by
 foundation comes from **[Autorun / Wine-NX](https://github.com/autorunhq/autorun)**,
 and D3D8/D3D9-to-Vulkan translation uses **[Ph42oN DXVK-GPLAsync](https://gitlab.com/Ph42oN/dxvk-gplasync)**.
 
-- **Port & Packaging:** Minh Thien
+- **Port & Packaging:** Minh Thien ([Facebook](https://www.facebook.com/minhthien0711/) · [LinkedIn](https://www.linkedin.com/in/minhthien0711))
 - **Base Game Source / Edition:** **PES 6 “Đồng Như Kiều”** (Pro Evolution Soccer 6 PC)
 - **Current Build:** `v0.1.0-C48-JIT` (`JIT 128` default, 720p High ~59–60 FPS after warmup, full DirectSound8/DirectMusic audio, Option File & Master League save/load working)
 - **Fully isolated from `pes13-fex`:** uses its own SD root (`switch/pes6-switch/`), executable (`pes6-switch.nro`), and forwarder Title ID (`05b17eb05abfe000`).
@@ -158,6 +158,13 @@ architecture notes, and hardware test logs.
   support, `.rld` SMC fix, C39 `shell32.dll` Master League save fix, Switch
   control layout, `settings.dat` Graphics preset UI, `C48 JIT 128` tuning,
   branding, and hardware validation).
+
+---
+
+## Contact (Liên hệ)
+
+- **Facebook:** [https://www.facebook.com/minhthien0711/](https://www.facebook.com/minhthien0711/)
+- **LinkedIn:** [https://www.linkedin.com/in/minhthien0711](https://www.linkedin.com/in/minhthien0711)
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) and `licenses/` for component origins,
 source revisions, and licenses. Unofficial open-source compatibility project;
