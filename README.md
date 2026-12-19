@@ -1,5 +1,13 @@
 # PES6-Switch (PES6-NX PC / FEXTendo)
 
+<p align="center">
+  <img src="background.png" alt="PES6-Switch Launcher Banner" width="100%" />
+</p>
+
+<p align="center">
+  <img src="PES6.jpg" alt="PES6-Switch Icon" width="160" />
+</p>
+
 **PES6-Switch** is a Nintendo Switch launcher and compatibility **wrapper for the
 Windows PC version of Pro Evolution Soccer 6 (2006)**. It uses **Wine-NX**,
 **FEX-Emu**, **Mesa NVK**, and **DXVK-GPLAsync (D3D8 → D3D9 → Vulkan)** to run
@@ -15,12 +23,18 @@ foundation comes from **[Autorun / Wine-NX](https://github.com/autorunhq/autorun
 and D3D8/D3D9-to-Vulkan translation uses **[Ph42oN DXVK-GPLAsync](https://gitlab.com/Ph42oN/dxvk-gplasync)**.
 
 - **Port & Packaging:** Minh Thien
+- **Base Game Source / Edition:** **PES 6 “Đồng Như Kiều”** (Pro Evolution Soccer 6 PC)
 - **Current Build:** `v0.1.0-C48-JIT` (`JIT 128` default, 720p High ~59–60 FPS after warmup, full DirectSound8/DirectMusic audio, Option File & Master League save/load working)
 - **Fully isolated from `pes13-fex`:** uses its own SD root (`switch/pes6-switch/`), executable (`pes6-switch.nro`), and forwarder Title ID (`05b17eb05abfe000`).
 
-**Provide your own installed Pro Evolution Soccer 6 PC version.** The game
-executable (`pes6.exe`), game data (`dat/*.afs`), and installation code are not
-supplied by this repository.
+---
+
+## Download (Tải gói cài đặt cho Nintendo Switch)
+
+> **Lưu ý:** Sử dụng nền game **PES 6 “Đồng Như Kiều”**. Chọn 1 trong 2 link dưới đây:
+
+- **Link 1 (MediaFire):** [Download PES_6_nintedo.zip — MediaFire](https://www.mediafire.com/file/wyykebhsfc0pe58/PES_6_nintedo.zip/file)
+- **Link 2 (Google Drive):** [Download PES_6_nintedo.zip — Google Drive](https://drive.google.com/file/d/1ojceMYhA16znzrMGSYRYMXvs0zXoV_DM/view?usp=sharing)
 
 ---
 
@@ -139,6 +153,7 @@ architecture notes, and hardware test logs.
 - **[Mesa / mesa-switch](https://github.com/danfromtico/mesa-switch),
   devkitPro / libnx, and Wine:** Vulkan NVK driver, Switch SDK, and Windows
   compatibility layer.
+- **PES 6 “Đồng Như Kiều”:** bộ nguồn game PES 6 PC dùng làm nền tảng cho bản port.
 - **Minh Thien:** PES 6 PC adaptation for Switch (D3D8/DirectMusic audio
   support, `.rld` SMC fix, C39 `shell32.dll` Master League save fix, Switch
   control layout, `settings.dat` Graphics preset UI, `C48 JIT 128` tuning,
