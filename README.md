@@ -29,12 +29,12 @@ and D3D8/D3D9-to-Vulkan translation uses **[Ph42oN DXVK-GPLAsync](https://gitlab
 
 ---
 
-## Download (Tải gói cài đặt cho Nintendo Switch)
+## Download Full Game 
 
-> **Lưu ý:** Sử dụng nền game **PES 6 “Đồng Như Kiều”**. Chọn 1 trong 2 link dưới đây:
+> **Lưu ý:** game **PES 6 “Đồng Như Kiều”**. Plz use only link 1 or link 2
 
-- **Link 1 (MediaFire):** [Download PES_6_nintedo.zip — MediaFire](https://www.mediafire.com/file/wyykebhsfc0pe58/PES_6_nintedo.zip/file)
-- **Link 2 (Google Drive):** [Download PES_6_nintedo.zip — Google Drive](https://drive.google.com/file/d/1ojceMYhA16znzrMGSYRYMXvs0zXoV_DM/view?usp=sharing)
+- **Link 1 (MediaFire):** [Download PES_6_nintedo.zip — MediaFire](https://www.mediafire.com/file/0batzj3ryp3svpj/PES_6_nintedo.zip/file)
+- **Link 2 (Google Drive):** [Download PES_6_nintedo.zip — Google Drive](https://drive.google.com/file/d/18mo9C98vC3txU85mf09aoc9n8v6iCt6Y/view?usp=sharing)
 
 ---
 
